@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.duojia.system.mapper.WebsiteContentMapper">
+    <resultMap id="WebsiteContentRow" type="com.duojia.system.domain.WebsiteContentRow">
+        <constructor>
+            <arg column="draft_json" javaType="String"/>
+            <arg column="published_json" javaType="String"/>
+            <arg column="revision" javaType="_long"/>
+            <arg column="published_time" javaType="java.time.LocalDateTime"/>
+        </constructor>
+    </resultMap>
+
+    <select id="selectDraft" resultMap="WebsiteContentRow">
+        select draft_json, published_json, revision, published_time
+        from website_content
+        where id = 1
+    </select>
+
+    <select id="selectPublished" resultType="String">
+        select published_json
+        from website_content
+        where id = 1
+    </select>
+
+    <update id="updateDraft">
+        update website_content
+        set draft_json = #{content}, revision = revision + 1,
+            updated_by = #{username}, updated_time = current_timestamp
+        where id = 1 and revision = #{revision}
+    </update>
+
+    <update id="publish">
+        update website_content
+        set published_json = draft_json, revision = revision + 1, published_time = current_timestamp,
+            updated_by = #{username}, updated_time = current_timestamp
+        where id = 1 and revision = #{revision}
+    </update>
+</mapper>

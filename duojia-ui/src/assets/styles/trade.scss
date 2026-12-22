@@ -1,0 +1,41 @@
+@font-face {
+  font-family: Geist;
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('~@/assets/fonts/geist-latin.woff2') format('woff2');
+}
+
+.trade-page {
+  --ink: #061625;
+  --aqua: #61e2f5;
+  --ocean: #0689a4;
+  font-family: Geist, 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #f2f8ff;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--ink);
+
+  button,
+  input {
+    font-family: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    color: inherit;
+  }
+
+  button:disabled {
+    cursor: wait;
+  }
+
+  a:focus-visible,
+  summary:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #4dcbf7;
+    outline-offset: 4px;
+  }
+}
